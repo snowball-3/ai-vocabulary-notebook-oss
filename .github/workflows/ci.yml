@@ -1,0 +1,67 @@
+name: CI
+
+# 常规门禁：lint + typecheck + 生产构建。
+# 不跑部署、不需要任何 Secret（DeepSeek Key / 登录口令都不在仓库）。
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint · Typecheck · Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Sync merge tests
+        run: npm run test:sync-merge
+
+      - name: Sync apply tests
+        run: npm run test:sync-apply
+
+      - name: Enrichment v2 tests
+        run: npm run test:enrich
+
+      - name: Meaning parsing tests
+        run: npm run test:meaning
+
+      - name: Reader / export tests
+        run: npm run test:reader-export
+
+      - name: Review hints tests
+        run: npm run test:hints
+
+      - name: Build (standalone)
+        run: npm run build

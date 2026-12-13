@@ -1,0 +1,497 @@
+@import "tailwindcss";
+
+/* Tailwind 4：让 dark: 工具类跟随 .dark class（默认只跟随系统媒体查询）。
+   主题切换按钮依赖它；之前这一条缺失导致"深色模式只对少量自定义 CSS 生效"。 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─────────────────────────────────────────────────────────
+   设计语言：墨与纸（Ink & Paper）
+   - 纸色底 + 墨色字 + 森林绿主色 + 琥珀强调，像一本带批注的词汇手册
+   - 实际颜色定义在 :root，:root.dark 覆盖同名变量；
+     @theme inline 把 Tailwind 颜色工具类映射到这些变量，深色自动切换。
+   ───────────────────────────────────────────────────────── */
+:root {
+  --paper: #f5f0e6;
+  --paper-deep: #ece4d6;
+  --card: #fffdf8;
+  --ink: #202724;
+  --ink-soft: #4d564f;
+  --ink-faint: #8a918a;
+  --line: #e3d9c7;
+  --line-strong: #d2c5ae;
+  --forest: #1f5a4a;
+  --forest-deep: #164237;
+  --forest-soft: #dce9e2;
+  --amber: #b9762a;
+  --amber-ink: #87531f;
+  --amber-soft: #f6e8d2;
+  --clay: #b4473e;
+  --clay-ink: #9d3c34;
+  --clay-soft: #f5ddd9;
+  --moss: #6f7f6c;
+}
+
+.dark {
+  --paper: #14181a;
+  --paper-deep: #0f1213;
+  --card: #1c2220;
+  --ink: #ece6d8;
+  --ink-soft: #b9b3a6;
+  --ink-faint: #7f857e;
+  --line: #2c3531;
+  --line-strong: #3a4540;
+  --forest: #6fbfa3;
+  --forest-deep: #8ed0b7;
+  --forest-soft: #22322c;
+  --amber: #e0a45c;
+  --amber-ink: var(--amber);
+  --amber-soft: #3a2d1c;
+  --clay: #e08a80;
+  --clay-ink: var(--clay);
+  --clay-soft: #3a2321;
+  --moss: #9aa694;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-forest-soft: var(--forest-soft);
+  --color-amber: var(--amber);
+  --color-amber-ink: var(--amber-ink);
+  --color-amber-soft: var(--amber-soft);
+  --color-clay: var(--clay);
+  --color-clay-ink: var(--clay-ink);
+  --color-clay-soft: var(--clay-soft);
+  --color-moss: var(--moss);
+
+  /* 拉丁/数字用衬线，中文回退到无衬线（手机更清晰） */
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+    "Times New Roman", "Noto Serif", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+
+  --shadow-paper: 0 1px 2px rgba(32, 39, 36, 0.05),
+    0 10px 30px -22px rgba(32, 39, 36, 0.35);
+  --radius-paper: 0.875rem;
+}
+@layer base {
+  /* 界面字号三档：改根字号，全站 rem 字号/间距等比放大（data-ui-scale 由首屏内联脚本设置） */
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    color-scheme: light;
+  }
+  html[data-ui-scale="large"] {
+    font-size: 18px;
+  }
+  html[data-ui-scale="xlarge"] {
+    font-size: 20px;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background-color: color-mix(in srgb, var(--amber) 26%, transparent);
+    color: var(--ink);
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--forest);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* 顶栏：纸面磨砂 */
+  .glass {
+    background-color: color-mix(in srgb, var(--card) 82%, transparent);
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
+  }
+
+  .input {
+    width: 100%;
+    padding: 0.625rem 0.9rem;
+    background-color: var(--card);
+    border: 1px solid var(--line-strong);
+    border-radius: 0.625rem;
+    font-size: 0.875rem;
+    color: var(--ink);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    box-shadow: inset 0 1px 1px rgba(32, 39, 36, 0.03);
+  }
+  .input::placeholder {
+    color: var(--ink-faint);
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--forest);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--forest) 18%, transparent);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    padding: 0.625rem 1.15rem;
+    background-color: var(--forest);
+    color: #fdfbf5;
+    border: 1px solid transparent;
+    border-radius: 0.625rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    transition: background-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+    box-shadow: 0 6px 18px -12px color-mix(in srgb, var(--forest) 70%, transparent);
+  }
+  .btn-primary:hover {
+    background-color: var(--forest-deep);
+  }
+  .btn-primary:active {
+    transform: translateY(1px) scale(0.99);
+  }
+  .btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-primary:disabled:active {
+    transform: none;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    padding: 0.625rem 1.15rem;
+    background-color: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    border-radius: 0.625rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+  }
+  .btn-secondary:hover {
+    background-color: var(--paper-deep);
+    border-color: var(--ink-faint);
+  }
+  .btn-secondary:active {
+    transform: translateY(1px) scale(0.99);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0.45rem 0.65rem;
+    color: var(--ink-soft);
+    border-radius: 0.625rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+  .btn-ghost:hover {
+    background-color: color-mix(in srgb, var(--ink) 7%, transparent);
+    color: var(--ink);
+  }
+
+  .card {
+    background-color: var(--card);
+    border-radius: var(--radius-paper);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-paper);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .card-interactive {
+    background-color: var(--card);
+    border-radius: var(--radius-paper);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-paper);
+    transition: border-color 0.18s ease, box-shadow 0.2s ease, transform 0.18s ease;
+  }
+  .card-interactive:hover {
+    border-color: var(--line-strong);
+    box-shadow: 0 1px 2px rgba(32, 39, 36, 0.05), 0 16px 36px -24px rgba(32, 39, 36, 0.45);
+    transform: translateY(-1px);
+  }
+  .card-interactive:active {
+    transform: translateY(0) scale(0.995);
+  }
+
+  .stat-card {
+    border-radius: 0.75rem;
+    padding: 0.75rem;
+    text-align: center;
+    border: 1px solid var(--line);
+    background-color: var(--card);
+    box-shadow: 0 1px 2px rgba(32, 39, 36, 0.04);
+    transition: border-color 0.18s ease, transform 0.18s ease;
+  }
+  .stat-card:hover {
+    border-color: var(--line-strong);
+  }
+
+  .tag-default {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    background-color: var(--paper-deep);
+    color: var(--ink-soft);
+    border: 1px solid transparent;
+  }
+  .tag-active {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    background-color: var(--forest-soft);
+    color: var(--forest);
+    border: 1px solid color-mix(in srgb, var(--forest) 30%, transparent);
+  }
+  .tag-purple {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    background-color: var(--amber-soft);
+    color: var(--amber);
+  }
+
+  .badge-due {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.75rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    background-color: var(--amber-soft);
+    color: var(--amber);
+  }
+  .badge-ok {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.75rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    background-color: var(--forest-soft);
+    color: var(--forest);
+  }
+  .badge-warn {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.75rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    background-color: var(--amber-soft);
+    color: var(--amber);
+  }
+  .badge-danger {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.75rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    background-color: var(--clay-soft);
+    color: var(--clay);
+  }
+
+  .section-title {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--ink-faint);
+  }
+
+  /* Hero 卡：不再用高饱和渐变，改成"书页标签"：墨绿 / 墨色 / 纸色描边 */
+  .hero-card-indigo {
+    border-radius: var(--radius-paper);
+    padding: 1.15rem 1.25rem;
+    color: #fdfbf5;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 120% at 100% 0%, rgba(255, 253, 245, 0.14), transparent 55%),
+      linear-gradient(145deg, #232b27, #1b221f);
+    border: 1px solid rgba(255, 253, 245, 0.08);
+    box-shadow: 0 1px 2px rgba(32, 39, 36, 0.12), 0 18px 40px -28px rgba(32, 39, 36, 0.7);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .hero-card-indigo::after {
+    content: "Aa";
+    position: absolute;
+    right: 0.6rem;
+    bottom: -1.1rem;
+    font-family: var(--font-display);
+    font-size: 4.5rem;
+    line-height: 1;
+    color: rgba(255, 253, 245, 0.07);
+    pointer-events: none;
+  }
+  .hero-card-indigo:active {
+    transform: scale(0.985);
+  }
+
+  .hero-card-emerald {
+    border-radius: var(--radius-paper);
+    padding: 1.15rem 1.25rem;
+    color: var(--ink);
+    background: linear-gradient(150deg, var(--card), var(--paper-deep));
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-paper);
+  }
+
+  .hero-card-violet {
+    border-radius: var(--radius-paper);
+    padding: 1.15rem 1.25rem;
+    color: #fdfbf5;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(110% 120% at 0% 0%, rgba(255, 253, 245, 0.16), transparent 50%),
+      linear-gradient(145deg, #1f5a4a, #17483c);
+    border: 1px solid rgba(255, 253, 245, 0.09);
+    box-shadow: 0 1px 2px rgba(32, 39, 36, 0.12), 0 18px 40px -28px rgba(31, 90, 74, 0.8);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .hero-card-violet::after {
+    content: "✳";
+    position: absolute;
+    right: 0.85rem;
+    top: 0.35rem;
+    font-size: 3.25rem;
+    line-height: 1;
+    color: rgba(255, 253, 245, 0.1);
+    pointer-events: none;
+  }
+  .hero-card-violet:active {
+    transform: scale(0.985);
+  }
+
+  .pulse-dot-green {
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--forest);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--forest) 55%, transparent);
+    animation: pulseRing 2s infinite;
+  }
+  .pulse-dot-red {
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--clay);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--clay) 55%, transparent);
+    animation: pulseRing 2s infinite;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out;
+  }
+
+  .toggle {
+    position: relative;
+    width: 2.75rem;
+    height: 1.5rem;
+    border-radius: 9999px;
+    transition: background-color 0.2s;
+    cursor: pointer;
+    background-color: var(--line-strong);
+  }
+  .toggle-off {
+    background-color: var(--line-strong);
+  }
+  .toggle-on {
+    background-color: var(--forest);
+  }
+  .toggle-knob {
+    position: absolute;
+    top: 0.125rem;
+    left: 0.125rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    background-color: #fdfbf5;
+    border-radius: 9999px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+    transition: transform 0.2s;
+  }
+  .toggle-on .toggle-knob {
+    transform: translateX(1.25rem);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--forest) 45%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--forest) 0%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--forest) 0%, transparent);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 背景：纸面 + 极淡的网点与两团暖/冷晕染 */
+.bg-shimmer {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(60rem 30rem at 8% -6%, color-mix(in srgb, var(--amber) 10%, transparent), transparent 60%),
+    radial-gradient(50rem 28rem at 96% 2%, color-mix(in srgb, var(--forest) 9%, transparent), transparent 55%),
+    radial-gradient(rgba(32, 39, 36, 0.055) 1px, transparent 1px);
+  background-size: auto, auto, 22px 22px;
+  background-attachment: fixed;
+}
+.dark .bg-shimmer {
+  background-image:
+    radial-gradient(60rem 30rem at 8% -6%, color-mix(in srgb, var(--amber) 10%, transparent), transparent 60%),
+    radial-gradient(50rem 28rem at 96% 2%, color-mix(in srgb, var(--forest) 12%, transparent), transparent 55%),
+    radial-gradient(rgba(236, 230, 216, 0.05) 1px, transparent 1px);
+}

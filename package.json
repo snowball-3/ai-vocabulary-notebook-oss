@@ -1,0 +1,43 @@
+{
+  "name": "ai-vocab-notebook",
+  "version": "0.11.1",
+  "private": true,
+  "scripts": {
+    "dev": "node node_modules/next/dist/bin/next dev --hostname 127.0.0.1",
+    "build": "node node_modules/next/dist/bin/next build",
+    "start": "node node_modules/next/dist/bin/next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "build:dict": "node scripts/build-dict.mjs",
+    "clean": "node scripts/clean-next.mjs",
+    "dev:clean": "npm run clean && npm run dev",
+    "package": "node scripts/package-standalone.mjs",
+    "verify:release": "node scripts/verify-standalone.mjs",
+    "release": "npm run build && node scripts/package-standalone.mjs && node scripts/verify-standalone.mjs",
+    "test:sync-merge": "node --experimental-strip-types scripts/test-sync-merge.mjs",
+    "test:sync-apply": "node --experimental-strip-types scripts/test-sync-apply.mjs",
+    "test:sync-api": "node scripts/test-sync-api.mjs",
+    "test:enrich": "node --experimental-strip-types scripts/test-enrich-v2.mjs",
+    "test:meaning": "node --experimental-strip-types scripts/test-meaning.mjs",
+    "test:reader-export": "node --experimental-strip-types scripts/test-reader-export.mjs",
+    "test:hints": "node --experimental-strip-types scripts/test-review-hints.mjs"
+  },
+  "dependencies": {
+    "idb": "^8.0.3",
+    "next": "16.2.6",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "ts-fsrs": "^5.4.2",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.6",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

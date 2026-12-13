@@ -1,0 +1,17 @@
+AI 英语生词本 · 本地词典数据说明
+
+本目录的词典数据用于学习，来源与许可如下：
+
+1) 词条释义、词性、考试标签、柯林斯星级、牛津标记、词频、词形变化
+   来源：ECDICT — https://github.com/skywind3000/ECDICT
+   许可：MIT License（详见上游仓库 LICENSE）
+   构建来源：dsh-hover-dict@1.2.0（MIT）data/dict.dat（ECDICT 派生 20,499 词条）
+
+2) 美式音标（ARPAbet 转 IPA）
+   来源：CMU Pronouncing Dictionary — https://github.com/cmusphinx/cmudict
+   包装：cmu-pronouncing-dictionary@3.0.0（ISC License, Copyright (c) 2015 Zeke Sikelianos）
+   说明：构建期用 scripts/build-dict.mjs 将 ARPAbet 转为 IPA；仅作展示用途。
+
+3) 未包含 Tatoeba 例句（如有引用请遵循 CC BY 2.0 FR 并逐句署名）。
+
+重新生成：node scripts/build-dict.mjs（输入文件和许可见 README.md 及 public/dict/licenses/）。
